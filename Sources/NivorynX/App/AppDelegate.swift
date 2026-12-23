@@ -1,4 +1,5 @@
 import AppKit
+import SwiftUI
 
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
@@ -13,6 +14,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let menu = NSMenu()
         for (title, action, key) in [
             ("Open NivorynX", #selector(openDrawer), "o"),
+            ("Grid settings…", #selector(openSettings), ","),
             ("Refresh applications", #selector(refresh), "r"),
         ] {
             let entry = NSMenuItem(title: title, action: action, keyEquivalent: key)
@@ -26,6 +28,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         item.menu = menu
         statusItem = item
         library.refresh()
+    }
+
+    private var settingsWindow: NSWindow?
+
+    @objc private func openSettings() {
+        if settingsWindow == nil {
+            let window = NSWindow(contentViewController:
+                NSHostingController(rootView: SettingsView(store: library.store)))
+            window.title = "Grid settings"
+            window.styleMask = [.titled, .closable]
+            window.isReleasedWhenClosed = false
+            window.center()
+            settingsWindow = window
+        }
+        NSApp.activate()
+        settingsWindow?.makeKeyAndOrderFront(nil)
     }
 
     @objc private func openDrawer() { drawer.show() }
