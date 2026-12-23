@@ -3,44 +3,90 @@ import SwiftUI
 
 struct DrawerView: View {
     @ObservedObject var library: AppLibrary
+    @ObservedObject var store: GridStore
     let close: () -> Void
 
     var body: some View {
-        ScrollView {
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: 128), spacing: 24)], spacing: 28) {
-                ForEach(library.apps) { app in tile(app) }
+        GeometryReader { geo in
+            let layout = GridLayout(store.grid, width: geo.size.width, height: geo.size.height)
+            let _ = (library.columns = layout.columns, library.perPage = layout.columns * layout.rows)
+            let page = min(library.page, library.pageCount - 1)
+            VStack(spacing: 12) {
+                ZStack {
+                    grid(layout, page: page).id(page).transition(transition)
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .clipped()
+                HStack(spacing: 4) {
+                    ForEach(0..<library.pageCount, id: \.self) { index in
+                        Button { library.show(page: index) } label: {
+                            Circle()
+                                .fill(Color.primary.opacity(index == page ? 0.8 : 0.25))
+                                .frame(width: 8, height: 8)
+                                .padding(6)
+                                .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel("Page \(index + 1)")
+                    }
+                }
+                .frame(height: 20)
             }
-            .padding(56)
+            .padding(store.grid.margin)
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
-    private func tile(_ app: AppInfo) -> some View {
+    private var transition: AnyTransition {
+        switch store.grid.transition {
+        case .slide: .asymmetric(insertion: .move(edge: library.forward ? .trailing : .leading),
+                                 removal: .move(edge: library.forward ? .leading : .trailing))
+        case .fade: .opacity
+        case .none: .identity
+        }
+    }
+
+    private func grid(_ layout: GridLayout, page: Int) -> some View {
+        let apps = Array(library.apps.dropFirst(page * library.perPage).prefix(library.perPage))
+        return VStack(alignment: .leading, spacing: store.grid.vSpacing) {
+            ForEach(0..<layout.rows, id: \.self) { row in
+                HStack(spacing: store.grid.hSpacing) {
+                    ForEach(0..<layout.columns, id: \.self) { column in
+                        let index = row * layout.columns + column
+                        Group {
+                            if index < apps.count { tile(apps[index], layout) } else { Color.clear }
+                        }
+                        .frame(width: layout.cellWidth, height: layout.cellHeight)
+                    }
+                }
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+    }
+
+    private func tile(_ app: AppInfo, _ layout: GridLayout) -> some View {
         VStack(spacing: 8) {
             Image(nsImage: library.icon(for: app))
                 .resizable()
-                .frame(width: 80, height: 80)
+                .frame(width: layout.icon, height: layout.icon)
             Text(app.name)
-                .font(.system(size: 13))
+                .font(.system(size: store.grid.label))
                 .lineLimit(1)
         }
-        .frame(maxWidth: .infinity)
-        .padding(10)
+        .padding(8)
+        .frame(width: layout.cellWidth, height: layout.cellHeight)
         .background(library.selection == app.id ? Color.primary.opacity(0.12) : .clear,
                     in: RoundedRectangle(cornerRadius: 14))
         .contentShape(Rectangle())
-        .onTapGesture(count: 2) { launch(app) }
+        .onTapGesture(count: 2) { open(app) }
         .simultaneousGesture(TapGesture().onEnded { library.selection = app.id })
         .help(app.name)
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(.isButton)
-        .accessibilityAction { launch(app) }
+        .accessibilityAction { open(app) }
     }
 
-    private func launch(_ app: AppInfo) {
-        NSWorkspace.shared.openApplication(at: app.url, configuration: .init()) { _, error in
-            if let error { NSLog("NivorynX launch failed: %@", error.localizedDescription) }
-        }
+    private func open(_ app: AppInfo) {
+        library.launch(app)
         close()
     }
 }
