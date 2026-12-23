@@ -8,6 +8,8 @@ if CommandLine.arguments.contains("--list") {
     exit(0)
 }
 
+if CommandLine.arguments.contains("--selftest") { GridLayout.selfTest(); exit(0) }
+
 let application = NSApplication.shared
 let delegate = AppDelegate()
 application.delegate = delegate
