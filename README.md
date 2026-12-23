@@ -1,8 +1,8 @@
 # NivorynX
 Your Apps, Your Space.
 
-## Status: Phase 1 (not yet compiled or tested on a Mac)
-Menu bar agent, drawer window, application discovery, icon grid, double-click launch.
+## Status: Phases 1 and 2 (not yet compiled or tested on a Mac)
+Menu bar agent, drawer window, application discovery, paged grid, layout presets and settings, keyboard navigation, double-click launch.
 
 ## Build
 Needs macOS 14+ and Command Line Tools with Swift 6 (`xcode-select --install`).
@@ -23,5 +23,8 @@ Quit from the menu bar, then delete NivorynX.app.
 Phase 1 requests no permissions and makes no network requests.
 
 ## Remaining
-2 grid settings and pages · 3 search, folders, hiding · 4 shortcut and hot corners ·
+Phases: 3 search, folders, hiding · 4 shortcut and hot corners ·
 5 gesture feasibility · 6 settings and persistence · 7 tests, icon, signing, DMG
+
+## Grid checks
+    dist/NivorynX.app/Contents/MacOS/NivorynX --selftest
