@@ -20,7 +20,7 @@
 
 NivorynX is a customizable app drawer for macOS that lets you search, organize and launch your apps from one clean, translucent window. Group apps into folders, hide the ones you don't want to see without uninstalling them, and open the drawer with a keyboard shortcut or hot corner.
 
-<img width="1280" height="800" alt="IMAGE 2026-12-23 23_42_45" src="https://github.com/user-attachments/assets/343f94e0-19c7-4ae7-b80d-9dda669059d2" />
+<img width="997" height="637" alt="IMAGE 2026-12-23 23_42_45" src="https://github.com/user-attachments/assets/b7375f42-7444-4184-9e94-182e3a9fec05" />
 
 ## Features
 - Translucent drawer with search, categories, suggested apps and a vertically scrolling grid
