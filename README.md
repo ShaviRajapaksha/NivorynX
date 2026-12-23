@@ -18,6 +18,8 @@
   <img src="https://img.shields.io/badge/network-none-30D158" alt="Zero network connections" />
 </p>
 
+NivorynX is a customizable app drawer for macOS that lets you search, organize and launch your apps from one clean, translucent window. Group apps into folders, hide the ones you don't want to see without uninstalling them, and open the drawer with a keyboard shortcut or hot corner.
+
 <img width="1280" height="800" alt="IMAGE 2026-12-23 23_42_45" src="https://github.com/user-attachments/assets/343f94e0-19c7-4ae7-b80d-9dda669059d2" />
 
 ## Features
