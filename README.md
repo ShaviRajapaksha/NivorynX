@@ -135,5 +135,4 @@ Turn off Start at login, quit NivorynX, delete it from Applications, then run `d
 ## Disclaimer
 NivorynX is an independent project, not affiliated with or endorsed by Apple. macOS is a trademark of Apple Inc.
 
-> **Status:** early development. This code has not yet been verified by a build or test on a Mac.
-
+> **Status:** early development.
