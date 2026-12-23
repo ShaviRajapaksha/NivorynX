@@ -9,6 +9,8 @@
 .TemporaryItems
 .VolumeIcon.icns
 
+dist
+
 # Xcode
 build/
 DerivedData/
