@@ -1,30 +1,61 @@
 # NivorynX
-Your Apps, Your Space.
 
-## Status: Phases 1 and 2 (not yet compiled or tested on a Mac)
-Menu bar agent, drawer window, application discovery, paged grid, layout presets and settings, keyboard navigation, double-click launch.
+**Your Apps, Your Space.** A customizable app drawer for macOS, built with Swift, SwiftUI and AppKit.
 
-## Build
-Needs macOS 14+ and Command Line Tools with Swift 6 (`xcode-select --install`).
+> **Status:** early development. This code has not yet been verified by a build or test on a Mac.
 
-    ./Scripts/build.sh
-    open dist/NivorynX.app
+## Features
+- Translucent drawer with search, categories, suggested apps and a vertically scrolling grid
+- Folders, drag to rearrange, sort by name, custom order or date added
+- Hide apps from NivorynX only, and give them custom display names
+- Open with **Option + Space**, a hot corner (bottom-left by default) or the menu bar icon
+- Adjustable columns, icon and label size, drawer size and blur
+- Zoom, Pop, Bounce or Spin launch animations
+- Optional start at login and Dock icon
 
-## Check
-- `dist/NivorynX.app/Contents/MacOS/NivorynX --list` prints Safari, Apple apps and third-party apps once each.
-- No Dock icon; the menu bar icon opens the drawer on the display under the pointer.
-- Escape or clicking another display closes it. Double-click launches an app.
-- Install or remove an app, reopen the drawer, and the list updates.
+## Requirements
+- macOS 14 or later
+- Swift 6 via Apple's Command Line Tools (`xcode-select --install`)
+
+## Install from source
+```bash
+./Scripts/build.sh                 # creates dist/NivorynX.app and dist/NivorynX.dmg
+open dist/NivorynX.dmg             # drag NivorynX into Applications
+```
+NivorynX runs in the menu bar, so no Dock icon appears by default.
+
+## Using it
+| Action | How |
+|---|---|
+| Open or close | Option + Space, hot corner or menu bar icon |
+| Search | Start typing, then press Return |
+| Hide, rename or file an app | Right-click it |
+| Add to a folder | Drag it onto the folder |
+| Rearrange | Drag one app onto another |
+| Restore a hidden app | **•••** → Hidden applications |
+| Settings | **•••** → Settings… |
+
+Hiding an app only removes it from NivorynX. It stays installed and visible in Finder and Spotlight.
+
+## Privacy
+NivorynX has no networking code or analytics. Settings and recently opened apps are stored unencrypted on your Mac. It is designed not to need Accessibility or administrator access.
+
+## Checks
+```bash
+dist/NivorynX.app/Contents/MacOS/NivorynX --selftest   # duplicate and scan-order check
+dist/NivorynX.app/Contents/MacOS/NivorynX --list       # list discovered apps
+```
 
 ## Uninstall
-Quit from the menu bar, then delete NivorynX.app.
+Turn off Start at login, quit NivorynX, delete it from Applications, then run `defaults delete com.nivoryn.desktop`.
 
-## Permissions and privacy
-Phase 1 requests no permissions and makes no network requests.
+## Project layout
+`Sources/NivorynX/` holds `App`, `Activation`, `Discovery`, `Library` and `Views`. `Scripts/` holds the build, icon and DMG scripts.
 
-## Remaining
-Phases: 3 search, folders, hiding · 4 shortcut and hot corners ·
-5 gesture feasibility · 6 settings and persistence · 7 tests, icon, signing, DMG
+## Known limitations
+- No four-finger pinch gesture
+- Performance has not been measured
+- Automated testing is minimal
 
-## Grid checks
-    dist/NivorynX.app/Contents/MacOS/NivorynX --selftest
+## Disclaimer
+NivorynX is an independent project, not affiliated with or endorsed by Apple. macOS is a trademark of Apple Inc.
