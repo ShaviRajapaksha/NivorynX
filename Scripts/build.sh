@@ -18,5 +18,12 @@ else
   cp "$(swift build -c release --show-bin-path)/NivorynX" "$APP/Contents/MacOS/"
 fi
 cp Resources/Info.plist "$APP/Contents/"
-codesign --force --sign - "$APP"
+mkdir -p "$APP/Contents/Resources"
+swift Scripts/icon.swift dist/AppIcon.iconset
+iconutil -c icns dist/AppIcon.iconset -o "$APP/Contents/Resources/AppIcon.icns"
+# Hardened runtime. Set SIGN_ID to your "Developer ID Application: …" identity to distribute.
+codesign --force --options runtime --sign "${SIGN_ID:--}" "$APP"
+codesign --verify --strict "$APP"
 echo "Built $APP"
+./Scripts/dmg.sh
+echo "DMG: dist/NivorynX.dmg"
