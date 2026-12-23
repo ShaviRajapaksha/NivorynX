@@ -6,17 +6,19 @@ struct AppInfo: Identifiable, Sendable {
     let version: String?
     let category: String?
     let url: URL
+    let added: Date?
 }
 
 enum AppScanner {
     static var defaultRoots: [URL] {
-        [URL(filePath: "/Applications"),
-         FileManager.default.homeDirectoryForCurrentUser.appending(path: "Applications"),
-         URL(filePath: "/System/Applications")]
+        [URL(filePath: "/System/Applications"),
+         URL(filePath: "/Applications"),
+         FileManager.default.homeDirectoryForCurrentUser.appending(path: "Applications")]
     }
 
     static func scan(roots: [URL] = defaultRoots) -> [AppInfo] {
         var found: [String: AppInfo] = [:]
+        add(URL(filePath: "/System/Cryptexes/App/System/Applications/Safari.app"), to: &found)
         for root in roots { visit(root, depth: 0, into: &found) }
         // Safari can live on a separate system volume, so ask Launch Services too.
         if let safari = NSWorkspace.shared.urlForApplication(withBundleIdentifier: "com.apple.Safari") {
@@ -53,6 +55,7 @@ enum AppScanner {
             id: id, name: name,
             version: plist["CFBundleShortVersionString"] as? String,
             category: plist["LSApplicationCategoryType"] as? String,
-            url: url)
+            url: url,
+            added: (try? url.resourceValues(forKeys: [.addedToDirectoryDateKey]))?.addedToDirectoryDate)
     }
 }
