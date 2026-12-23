@@ -18,6 +18,8 @@
   <img src="https://img.shields.io/badge/network-none-30D158" alt="Zero network connections" />
 </p>
 
+<img width="1280" height="800" alt="IMAGE 2026-12-23 23_42_45" src="https://github.com/user-attachments/assets/343f94e0-19c7-4ae7-b80d-9dda669059d2" />
+
 ## Features
 - Translucent drawer with search, categories, suggested apps and a vertically scrolling grid
 - Folders, drag to rearrange, sort by name, custom order or date added
