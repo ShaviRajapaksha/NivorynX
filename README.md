@@ -7,7 +7,6 @@
 </h1>
 
 <p align="center">
-  <strong>Your Apps, Your Space.</strong><br>
   A customizable app drawer for macOS, built with Swift, SwiftUI and AppKit.
 </p>
 
